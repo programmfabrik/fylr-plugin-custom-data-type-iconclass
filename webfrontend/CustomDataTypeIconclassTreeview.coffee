@@ -51,7 +51,7 @@ class Iconclass_ListViewTree
         topTree_xhr = { "xhr" : undefined }
 
         # start new request to DANTE-API
-        url = 'https://jsontojsonp.gbv.de/?url=' + encodeURIComponent('https://iconclass.org/json/?notation=1&notation=2&notation=3&notation=4&notation=5&notation=6&notation=7&notation=8&notation=9')
+        url = 'https://iconclass.org/json/?notation=1&notation=2&notation=3&notation=4&notation=5&notation=6&notation=7&notation=8&notation=9'
         topTree_xhr.xhr = new (CUI.XHR)(url: url)
         topTree_xhr.xhr.start().done((data, status, statusText) ->
           # remove loading row (if there is one)
@@ -138,7 +138,7 @@ class Iconclass_ListViewTreeNode extends CUI.ListViewTreeNode
           notationsString = notationsString + '&notation=' + encodeURIComponent(notation)
 
         # get infos for all the children at once
-        url = 'https://jsontojsonp.gbv.de/?url=' + encodeURIComponent('https://iconclass.org/json/?' + notationsString);
+        url = 'https://iconclass.org/json/?' + notationsString;
         getChildren_xhr ={ "xhr" : undefined }
         getChildren_xhr.xhr = new (CUI.XHR)(url: url)
         getChildren_xhr.xhr.start().done((data, status, statusText) ->
